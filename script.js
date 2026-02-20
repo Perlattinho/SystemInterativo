@@ -1,5 +1,3 @@
-// --- FUNÇÕES EXISTENTES E MELHORADAS ---
-
 function saudacao() {
     let agora = new Date();
     let hora = agora.getHours();
@@ -17,25 +15,21 @@ function saudacao() {
 
 function mostrarData() {
     let agora = new Date();
-    // Formatação amigável para a data
     let opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     document.getElementById("dataAtual").innerText = agora.toLocaleDateString('pt-BR', opcoes);
 }
 
-// DESAFIO 1: Relógio em tempo real que atualiza a cada segundo
 function atualizarRelogio() {
     let agora = new Date();
     let horario = agora.toLocaleTimeString('pt-BR');
     document.getElementById("relogio").innerText = "Hora atual: " + horario;
 }
 
-// Executa a atualização a cada 1000ms (1 segundo)
 setInterval(atualizarRelogio, 1000);
 
-// DESAFIO 3: Validar se o nome está vazio
 function mostrarNome() {
     let nomeInput = document.getElementById("nome");
-    let nome = nomeInput.value.trim(); // .trim() remove espaços extras
+    let nome = nomeInput.value.trim(); 
     let resultado = document.getElementById("nomeFormatado");
 
     if (nome === "") {
@@ -48,7 +42,6 @@ function mostrarNome() {
     }
 }
 
-// DESAFIO 2: Função para limpar o input e as mensagens
 function limpar() {
     document.getElementById("nome").value = "";
     document.getElementById("nomeFormatado").innerText = "";
@@ -66,7 +59,6 @@ function mudarCor() {
     document.body.style.backgroundColor = corAleatoria;
 }
 
-// Inicialização ao carregar a página
 saudacao();
 mostrarData();
 atualizarRelogio();
